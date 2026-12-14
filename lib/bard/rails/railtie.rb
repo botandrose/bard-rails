@@ -15,7 +15,7 @@ module Bard
       end
 
       initializer "bard-rails.isolate_test_storage" do
-        require "bard/rails/test_storage" if ::Rails.env.test?
+        require "bard/rails/test_storage" if ::Rails.env.test? && defined?(::ActiveStorage::Engine)
       end
     end
   end
